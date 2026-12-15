@@ -304,22 +304,14 @@
       </a>
     </div>
 
-    <form class="contact-form" id="contact-form" action="https://formsubmit.co/estebanaranacaro@gmail.com" method="POST">
+    <form class="contact-form" id="contact-form" action="mailto:estebanaranacaro@gmail.com" method="GET">
       <h3>Escríbeme</h3>
-      <p class="note">¿Tienes una oferta o un proyecto? Déjame un mensaje y te respondo por correo.</p>
-      <input type="hidden" name="_subject" value="Nuevo mensaje desde tu portafolio">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://esteban-arana-portfolio.pages.dev/#contacto">
-      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="note">¿Tienes una oferta o un proyecto? Rellena el mensaje y se abrirá tu correo listo para enviar. También puedes escribirme directamente a <a href="mailto:estebanaranacaro@gmail.com">estebanaranacaro@gmail.com</a>.</p>
       <div class="field">
         <label for="cf-name">Nombre</label>
         <input id="cf-name" name="nombre" type="text" required autocomplete="name">
       </div>
       <div class="field">
-        <label for="cf-email">Correo</label>
-        <input id="cf-email" name="email" type="email" required autocomplete="email">
-      </div>
-      <div class="field full">
         <label for="cf-company">Empresa <span style="opacity:.6">(opcional)</span></label>
         <input id="cf-company" name="empresa" type="text" autocomplete="organization">
       </div>
@@ -328,7 +320,7 @@
         <textarea id="cf-msg" name="mensaje" required></textarea>
       </div>
       <div class="form-foot">
-        <button class="btn" type="submit">Enviar mensaje</button>
+        <button class="btn" type="submit">Abrir en mi correo ↗</button>
         <span class="form-status" id="form-status" role="status" aria-live="polite"></span>
       </div>
     </form>
@@ -345,29 +337,15 @@
 <script>
   const form = document.getElementById('contact-form');
   const status = document.getElementById('form-status');
-  form.addEventListener('submit', async (e) => {
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const btn = form.querySelector('button');
-    btn.disabled = true;
-    status.className = 'form-status';
-    status.textContent = 'Enviando…';
-    try {
-      const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: new FormData(form)
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || data.success === 'false' || data.success === false) throw new Error(data.message || 'Error');
-      form.reset();
-      status.className = 'form-status ok';
-      status.textContent = '¡Gracias! Tu mensaje se ha enviado.';
-    } catch (err) {
-      status.className = 'form-status error';
-      status.textContent = 'No se pudo enviar. Inténtalo de nuevo o escríbeme por LinkedIn.';
-    } finally {
-      btn.disabled = false;
-    }
+    const name = form.nombre.value.trim();
+    const company = form.empresa.value.trim();
+    const subject = `Contacto desde tu portafolio: ${name}${company ? ' (' + company + ')' : ''}`;
+    const body = `${form.mensaje.value.trim()}\n\n--\n${name}${company ? '\n' + company : ''}`;
+    window.location.href = `mailto:estebanaranacaro@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    status.className = 'form-status ok';
+    status.textContent = 'Se ha abierto tu programa de correo. Solo falta pulsar Enviar.';
   });
 </script>
 
