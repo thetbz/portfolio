@@ -8,7 +8,7 @@ Mi portafolio personal: experiencia, proyectos y contacto.
 
 - Experiencia como Java Backend Developer (banca, retail y administración pública)
 - Proyectos, como [Simple Sport Board](https://simple-sport-board.pages.dev), una pizarra táctica para baloncesto, fútbol, críquet y hockey
-- Formulario de contacto que abre el correo del visitante con un `mailto:`
+- Formulario de contacto (vía [FormSubmit](https://formsubmit.co))
 
 ## Tecnología
 
