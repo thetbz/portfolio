@@ -2,7 +2,7 @@
 
 Mi portafolio personal: experiencia, proyectos y contacto.
 
-**En vivo:** https://esteban-arana.pages.dev
+**En vivo:** https://esteban-arana-portfolio.pages.dev
 
 ## Contenido
 
